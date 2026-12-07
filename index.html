@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Flora: descubra espécies de plantas e flores com dados da GBIF.">
+  <title>Flora | Descubra a beleza da natureza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/flora-style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Flora, página inicial">
+      <span class="brand-mark" aria-hidden="true">✿</span>
+      <span>flora<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="#catalogo">Explorar</a>
+      <a href="#sobre">Sobre o projeto</a>
+    </nav>
+    <button class="favorites-nav" id="show-favorites" type="button" aria-pressed="false">
+      <span aria-hidden="true">♡</span> Meus favoritos
+      <span class="favorite-count" id="favorite-count">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="eyebrow"><span></span> UM UNIVERSO EM CADA PÉTALA</p>
+        <h1 id="hero-title">Encontre a beleza<br>que <em>floresce</em> por aí.</h1>
+        <p class="hero-description">
+          Explore espécies vegetais, conheça seus nomes científicos e descubra registros fotográficos de diferentes partes do mundo.
+        </p>
+        <a class="hero-link" href="#catalogo">Começar a explorar <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-label="Ilustração decorativa de flores">
+        <div class="art-circle art-circle-one"></div>
+        <div class="art-circle art-circle-two"></div>
+        <div class="flower flower-one">✿</div>
+        <div class="flower flower-two">✿</div>
+        <div class="flower flower-three">✿</div>
+        <div class="art-leaf leaf-one"></div>
+        <div class="art-leaf leaf-two"></div>
+        <span class="art-caption">floresça<br>no seu tempo</span>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="catalogo" aria-labelledby="catalog-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CATÁLOGO BOTÂNICO</p>
+          <h2 id="catalog-title">Um jardim de descobertas</h2>
+          <p class="section-description">Pesquise pelo nome de uma flor ou planta para encontrar espécies na base de dados GBIF.</p>
+        </div>
+        <span class="heading-sparkle" aria-hidden="true">✳</span>
+      </div>
+
+      <form class="search-form" id="search-form">
+        <label class="sr-only" for="search-input">Nome da flor ou planta</label>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="search-input" name="search" type="search" placeholder="Ex.: rosa, tulipa, girassol..." autocomplete="off" required>
+        <button type="submit">Pesquisar <span aria-hidden="true">→</span></button>
+      </form>
+
+      <div class="quick-searches" aria-label="Pesquisas sugeridas">
+        <span>Experimente:</span>
+        <button type="button" class="quick-chip" data-query="Rosa">Rosas</button>
+        <button type="button" class="quick-chip" data-query="Tulipa">Tulipas</button>
+        <button type="button" class="quick-chip" data-query="Helianthus">Girassóis</button>
+        <button type="button" class="quick-chip" data-query="Orchidaceae">Orquídeas</button>
+      </div>
+
+      <div class="results-toolbar">
+        <div>
+          <h3 id="results-title">Espécies encontradas</h3>
+          <p id="results-summary" class="results-summary" aria-live="polite">Faça uma pesquisa para começar a explorar.</p>
+        </div>
+        <label class="sort-control" for="sort-select">
+          <span>Ordenar por</span>
+          <select id="sort-select">
+            <option value="relevance">Relevância</option>
+            <option value="name-asc">Nome (A–Z)</option>
+            <option value="name-desc">Nome (Z–A)</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="status-message" class="status-message" role="status" aria-live="polite">
+        <span class="status-flower" aria-hidden="true">✿</span>
+        <strong>Seu jardim está esperando.</strong>
+        <p>Digite o nome de uma flor ou escolha uma das sugestões acima.</p>
+      </div>
+
+      <div class="flower-grid" id="flower-grid" aria-live="polite"></div>
+
+      <nav class="pagination" id="pagination" aria-label="Paginação dos resultados" hidden>
+        <button type="button" id="previous-page" class="page-button">← Anterior</button>
+        <span id="page-indicator">Página 1</span>
+        <button type="button" id="next-page" class="page-button">Próxima →</button>
+      </nav>
+
+      <section class="history-section" id="history-section" hidden aria-labelledby="history-title">
+        <h3 id="history-title">Pesquisas recentes</h3>
+        <div id="search-history" class="history-list"></div>
+      </section>
+    </section>
+
+    <section class="about-section" id="sobre">
+      <div class="about-icon" aria-hidden="true">❀</div>
+      <div>
+        <p class="eyebrow">SOBRE O FLORA</p>
+        <h2>Conhecimento que cria raízes.</h2>
+        <p>O Flora é um projeto acadêmico desenvolvido com HTML, CSS e JavaScript. As informações sobre espécies e os registros de imagens são consultados na API pública da <a href="https://www.gbif.org/" target="_blank" rel="noopener noreferrer">GBIF</a> (Global Biodiversity Information Facility).</p>
+        <p class="data-note">Os nomes científicos, imagens e licenças podem variar conforme os registros disponíveis. Consulte a fonte de cada imagem no cartão correspondente.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="#">flora.</a>
+    <p>Feito com carinho e curiosidade pela natureza.</p>
+    <p>Dados: <a href="https://www.gbif.org/" target="_blank" rel="noopener noreferrer">GBIF</a></p>
+  </footer>
+</body>
+</html>
